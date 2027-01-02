@@ -41,7 +41,7 @@ func ensureGameClosed(game string) error {
 	runtime := filepath.Join(filepath.Dir(game), "runtime") + `\`
 	prism := ""
 	if state != "" {
-		prism = filepath.Join(filepath.Dir(state), "prism-"+prismVersion) + `\`
+		prism = prismBinaryDirForState(state) + `\`
 		runtime = state + `\`
 	}
 	cmd := exec.CommandContext(ctx, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",

@@ -18,6 +18,14 @@ const prismVersion = "12.0.0"
 const prismRelease = "https://github.com/PrismLauncher/PrismLauncher/releases/download/" + prismVersion + "/"
 const prismInstanceID = "alaskan"
 
+func prismBinaryDir(root string) string {
+	return filepath.Join(root, "prism-"+prismVersion)
+}
+
+func prismDataDir(root string) string {
+	return filepath.Join(prismBinaryDir(root), "UserData")
+}
+
 var prismArchives = map[string]blob{
 	"linux": {
 		URL:    prismRelease + "PrismLauncher-Linux-Qt6-Portable-" + prismVersion + ".tar.gz",
@@ -34,7 +42,7 @@ func installPrism(ctx context.Context, root string, progress func(string)) (stri
 	if !supported || runtime.GOARCH != "amd64" {
 		return "", errors.New("Prism portable nécessite Linux ou Windows x86-64")
 	}
-	dir := filepath.Join(root, "prism-"+prismVersion)
+	dir := prismBinaryDir(root)
 	entry := "PrismLauncher"
 	if runtime.GOOS == "windows" {
 		entry = "prismlauncher.exe"
@@ -110,16 +118,30 @@ func extractPrismZIP(ctx context.Context, archive, root string) error {
 	return nil
 }
 
-// https://prismlauncher.org/wiki/getting-started/command-line-interface/
+// Let Prism discover UserData itself: --dir and PRISMLAUNCHER_DATA_DIR both
+// bypass portable detection and select the system-wide OAuth URL scheme.
+// https://github.com/PrismLauncher/PrismLauncher/blob/12.0.0/launcher/Application.cpp
 func prismCommand(root, executable string, play bool) *exec.Cmd {
-	dir := filepath.Join(root, "prism")
-	args := []string{"--dir", dir}
+	var args []string
 	if play {
-		args = append(args, "--launch", prismInstanceID)
+		args = []string{"--launch", prismInstanceID}
 	}
 	cmd := exec.Command(executable, args...)
-	cmd.Dir = dir
+	cmd.Dir = prismDataDir(root)
+	for _, entry := range os.Environ() {
+		name, _, _ := strings.Cut(entry, "=")
+		if !strings.EqualFold(name, "PRISMLAUNCHER_DATA_DIR") {
+			cmd.Env = append(cmd.Env, entry)
+		}
+	}
 	return cmd
+}
+
+func prismBinaryDirForState(state string) string {
+	if filepath.Base(state) == "UserData" {
+		return filepath.Dir(state)
+	}
+	return prismBinaryDir(filepath.Dir(state))
 }
 
 func prismStateForGame(game string) string {
@@ -132,9 +154,23 @@ func prismStateForGame(game string) string {
 }
 
 func preparePrismInstance(root string) (instance, error) {
-	state := filepath.Join(root, "prism")
+	state := prismDataDir(root)
 	dir := filepath.Join(state, "instances", prismInstanceID)
 	game := instance{ID: prismInstanceID, Minecraft: minecraftVersion, Loader: fabricVersion, Game: filepath.Join(dir, "minecraft")}
+	previous := filepath.Join(root, "prism")
+	if _, err := os.Lstat(state); errors.Is(err, os.ErrNotExist) {
+		if info, err := os.Lstat(previous); err == nil && info.IsDir() {
+			if err := ensureGameClosed(filepath.Join(previous, "instances", prismInstanceID, "minecraft")); err != nil {
+				return game, err
+			}
+			if err := os.MkdirAll(filepath.Dir(state), 0700); err != nil {
+				return game, err
+			}
+			if err := os.Rename(previous, state); err != nil {
+				return game, fmt.Errorf("Déplacement des données de Prism portable : %w", err)
+			}
+		}
+	}
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return game, err
 	}

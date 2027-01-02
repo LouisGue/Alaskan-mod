@@ -74,6 +74,9 @@ func (l launcher) install(ctx context.Context, progress func(string)) error {
 		return err
 	}
 	defer unlock()
+	if _, err := installPrism(ctx, l.root, progress); err != nil {
+		return err
+	}
 	game, err := preparePrismInstance(l.root)
 	if err != nil {
 		return err
@@ -87,6 +90,10 @@ func (l launcher) runPrism(ctx context.Context, play bool, progress func(string)
 		return err
 	}
 	defer unlock()
+	executable, err := installPrism(ctx, l.root, progress)
+	if err != nil {
+		return err
+	}
 	game, err := preparePrismInstance(l.root)
 	if err != nil {
 		return err
@@ -98,10 +105,6 @@ func (l launcher) runPrism(ctx context.Context, play bool, progress func(string)
 		if err := setupPack(ctx, game, github{}, progress); err != nil {
 			return err
 		}
-	}
-	executable, err := installPrism(ctx, l.root, progress)
-	if err != nil {
-		return err
 	}
 	if err := ctx.Err(); err != nil {
 		return err

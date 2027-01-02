@@ -35,7 +35,7 @@ func ensureGameClosed(game string) error {
 		cwd, err := os.Readlink(filepath.Join(pid, "cwd"))
 		if err == nil && prismState != "" && cwd == prismState {
 			exe, err := os.Readlink(filepath.Join(pid, "exe"))
-			if err == nil && strings.HasPrefix(exe, filepath.Join(filepath.Dir(prismState), "prism-"+prismVersion)+"/") {
+			if err == nil && strings.HasPrefix(exe, prismBinaryDirForState(prismState)+"/") {
 				return errors.New("Prism est encore ouvert. Ferme sa fenêtre avant de continuer")
 			}
 		}
