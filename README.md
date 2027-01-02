@@ -4,7 +4,7 @@ Application de bureau Alaskan pour **Linux et Windows x86-64**. Elle prépare un
 
 ## Installation
 
-Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.3/alaskan-launcher-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.3/alaskan-launcher-windows-x86_64.zip).
+Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.4/alaskan-launcher-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.4/alaskan-launcher-windows-x86_64.zip).
 
 1. Extrais l’archive et lance `./alaskan-launcher` sous Linux ou `AlaskanLauncher.exe` sous Windows.
 2. La première fois, clique sur **Gérer le compte Microsoft**. Alaskan télécharge et vérifie la version portable officielle de Prism. Termine son assistant de première ouverture si celui-ci s’affiche. Dans Prism, ouvre le menu **Comptes**, ajoute ton compte Microsoft et termine la connexion. Ferme ensuite Prism pour revenir à Alaskan.
@@ -16,7 +16,9 @@ Sous Hyprland, après la préparation du pack, Alaskan ferme sa fenêtre avant d
 
 Les données sont dans `~/.local/share/AlaskanLauncher` sous Linux (ou `$XDG_DATA_HOME/AlaskanLauncher`) et `%LOCALAPPDATA%\AlaskanLauncher` sous Windows. Le chemin de jeu relatif est `prism-12.0.0/UserData/instances/alaskan/minecraft`. Lors de la mise à jour depuis la bêta 1, le dossier `prism` d’Alaskan est déplacé vers `prism-12.0.0/UserData` pour conserver les mondes, comptes et réglages. Pour les anciennes bêtas natives, le dossier `game` est repris si le nouveau dossier de jeu n’existe pas. Ferme Prism portable et Minecraft avant la mise à jour. Une autre installation de Prism conserve ses propres instances et comptes.
 
-Les anciens JAR Alaskan sont conservés dans `prism-12.0.0/UserData/instances/alaskan/alaskan-mod-backups`. Les 29 mods tiers sont téléchargés depuis Modrinth aux versions inscrites dans `pack/mods.json` et vérifiés par SHA-512.
+Les anciens JAR Alaskan sont conservés dans `prism-12.0.0/UserData/instances/alaskan/alaskan-mod-backups`. Les 29 mods tiers sont téléchargés depuis Modrinth ou les releases officielles indiquées dans `pack/mods.json` et vérifiés par SHA-512.
+
+Depuis la bêta 4, Refurbished Furniture et Framework remplacent DecoCraft et ses extensions. Lors de la première mise à jour, le launcher copie les mondes et archive les JAR DecoCraft dans `alaskan-decocraft-backup-*`, à côté du dossier `minecraft`. Les meubles déjà placés ne sont pas convertis. Pour rouvrir le monde d’origine avec ses meubles, utilise la copie de `saves` et les JAR archivés avec un pack qui charge encore DecoCraft.
 
 ## Maintenance
 

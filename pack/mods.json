@@ -45,18 +45,6 @@
       "size": 709456
     },
     {
-      "name": "decocraft-4.0.6-26.4-fabric.jar",
-      "url": "https://cdn.modrinth.com/data/IZJSgKZe/versions/i0AObTQG/decocraft-4.0.6-26.4-fabric.jar",
-      "sha512": "802f26ccc47ba9e5e57d90001bcf61dade9c8d23ee9d1e9f612784d50c1cdcb9f7ff6613705c253dae4cd9bb00d108ccfb06fcb3df26ae8b9c86c0c44b934f34",
-      "size": 17930549
-    },
-    {
-      "name": "decocraft-collection-1.0.4-fabric-neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/RfbvJUGd/versions/PKC6iAu6/decocraft-collection-1.0.4-fabric-neoforge.jar",
-      "sha512": "772ef871f0871f8f25c3bbfd4eee75dbcd5c25e56eb90099220d6f4c0587bb4411637f615d68742a485a40bb8f325a99a6a88df875420b9c68139452ebdf2d20",
-      "size": 47111494
-    },
-    {
       "name": "Essential_1-5-3_fabric_26-4.jar",
       "url": "https://cdn.modrinth.com/data/k2ZPuTBm/versions/HgFTAFtj/Essential_1-5-3_fabric_26-4.jar",
       "sha512": "baf659667089e28535f87dc1efa1ee12d785d2ef3af797930296510d9ebeb0873f9398076e97b3325c96c15d2dbfd0b36f9d9817cea38f042a7b8738298dd1e0",
@@ -85,6 +73,12 @@
       "url": "https://cdn.modrinth.com/data/H5XMjpHi/versions/o2xi624I/firstperson-fabric-2.8.0-mc26.4.jar",
       "sha512": "dc3cec5515d4e462de5827fd002ffc0fa969976adfec5c2b50ee87b957e996c077d30ab9303bad96962029e52afc6e4b941eed5148b79647e5e4646dbf4b20c8",
       "size": 1526703
+    },
+    {
+      "name": "framework-fabric-0.14.6+26.4.1-signed.jar",
+      "url": "https://github.com/MrCrayfish/Framework/releases/download/v0.14.6%2B26.4.1/framework-fabric-0.14.6%2B26.4.1-signed.jar",
+      "sha512": "d3ce10ade01088e0b7c6ba661bc65001dfbbb87f0d00b77adfb958b9091310b62a0f2110293284b596c15537f5e6d1ebd193e3452859a1ca9a261eb9af0ddb08",
+      "size": 1814855
     },
     {
       "name": "iris-fabric-1.12.5+mc26.4.1.jar",
@@ -127,6 +121,12 @@
       "url": "https://cdn.modrinth.com/data/rcTfTZr3/versions/aJZyhTdm/PresenceFootsteps-1.15.0%2B26.4.jar",
       "sha512": "0598b4414c49ae6046faec03b9ba1cc8f5519cf596a910d824359580c73c1298e2f4d54e0a8136524d5346c08ec197381a8194e9cb4df557ed694d41776e057c",
       "size": 5774723
+    },
+    {
+      "name": "refurbished_furniture-fabric-1.0.28+26.4.1-signed.jar",
+      "url": "https://github.com/MrCrayfish/MrCrayfishFurnitureMod-Refurbished/releases/download/v1.0.28%2B26.4.1/refurbished_furniture-fabric-1.0.28%2B26.4.1-signed.jar",
+      "sha512": "807cc090e538d79a631292279e8688390b81271dac431191dfb0ba8c09dcbbcd7139fe3d2b0a55dbdf0bbc2fad235691344627296dacf13ae1dfee02c3b74d33",
+      "size": 7301936
     },
     {
       "name": "skinlayers3d-fabric-1.12.0-mc26.4.jar",
