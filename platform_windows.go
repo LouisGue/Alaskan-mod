@@ -6,6 +6,7 @@ import (
 	"errors"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"syscall"
 	"time"
 	"unsafe"
@@ -33,12 +34,13 @@ func acquireLock(path string) (func(), error) {
 	return func() { _ = file.Close() }, nil
 }
 
-func ensureGameClosed(_ string) error {
+func ensureGameClosed(game string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-		`$ErrorActionPreference='Stop'; Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe'" | Where-Object { $_.CommandLine -match 'KnotClient|org\.prismlauncher\.EntryPoint|net\.minecraft\.client\.main\.Main' } | ForEach-Object { $_.ProcessId }`)
-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+		`$ErrorActionPreference='Stop'; Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($env:ALASKAN_RUNTIME_PREFIX, [StringComparison]::OrdinalIgnoreCase) -and $_.CommandLine -match 'AlaskanBootstrap$' } | ForEach-Object { $_.ProcessId }`)
+	cmd.Env = append(os.Environ(), "ALASKAN_RUNTIME_PREFIX="+filepath.Join(filepath.Dir(game), "runtime")+`\`)
+	configureSubprocess(cmd)
 	out, err := cmd.Output()
 	if err != nil {
 		return errors.New("Impossible de vérifier si Minecraft tourne. La mise à jour a été annulée")
@@ -64,6 +66,11 @@ func replaceFile(from, to string) error {
 		return err
 	}
 	return nil
+}
+
+func configureSubprocess(cmd *exec.Cmd) {
+	const createNoWindow = 0x08000000
+	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: createNoWindow}
 }
 
 func openBrowser(address string) error {

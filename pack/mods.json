@@ -1,0 +1,180 @@
+{
+  "minecraft": "26.4.1",
+  "fabric": "0.20.1",
+  "files": [
+    {
+      "name": "Axiom-6.2.1-for-MC26.4.jar",
+      "url": "https://cdn.modrinth.com/data/N6n5dqoA/versions/hrU6J3Vc/Axiom-6.2.1-for-MC26.4.jar",
+      "sha512": "679c2541be0d91a51fbce205d6ee0ccaeaec6f71bd329fdca176bbef05b196e8a062d29860bebe6224731b758cdff70d150cc85fbb0d517bf63417b774b25716",
+      "size": 46095797
+    },
+    {
+      "name": "better-clouds-1.16.0-beta.7+26.4.1-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/5srFLIaK/versions/bkxobyaf/better-clouds-1.16.0-beta.7%2B26.4.1-fabric.jar",
+      "sha512": "fa99fca1c093f313c408e4d5c8b26b5a41ecd8b0e11eed734e460c12b8cf2e0fdecd0a2ff5a6b128fb23daca0f3092c52a0b6d6a954d94442fc3f4cd82fb66e9",
+      "size": 2166522
+    },
+    {
+      "name": "better-snow-coverage-0.4.2+mc26.2.jar",
+      "url": "https://cdn.modrinth.com/data/hnruzXAw/versions/jUUjr5rX/better-snow-coverage-0.4.2%2Bmc26.2.jar",
+      "sha512": "81a41e01e64394babf36113460e3e686c88aac20f8060bd486a7ffcec7d563abd6d68dc311a8cd8e67d723992904f1154d12bd66b396cebef54b4d049043810e",
+      "size": 104650
+    },
+    {
+      "name": "bookshelfinspector-fabric-2.4+26.4.jar",
+      "url": "https://cdn.modrinth.com/data/rOrXjyPb/versions/jH3BR1aa/bookshelfinspector-fabric-2.4%2B26.4.jar",
+      "sha512": "94965260ee90966107b959237a8d1fb0945b764b7d481d898ac9f85618da3a839f6f9d12d38c0fe0f67db047d17d248f78142031f9a8e7cab37cd92881e75f2e",
+      "size": 408571
+    },
+    {
+      "name": "cloth-config-fabric-26.4.173.jar",
+      "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/FFM7lJli/cloth-config-fabric-26.4.173.jar",
+      "sha512": "8531e02454f7385ed74e94045ec4e67752d229d28e6486c0b4a51b37a2acb61394427fef2613772212f0fbdb8b10d5822fc96d8c7d7ca72cffee3f9f46a6c4a1",
+      "size": 1134145
+    },
+    {
+      "name": "CreativeCore_FABRIC_v2.14.28_mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/sNncWsDz/CreativeCore_FABRIC_v2.14.28_mc26.4.jar",
+      "sha512": "ec3b087144fba73345506c41c746073be1e27f585f30a0150a72b8fc19776a78eab91475457118a78cdc63f23fbb825a5ae0719943d2468f4326fe6a763c8ac2",
+      "size": 1422944
+    },
+    {
+      "name": "cursors_extended-fabric-4.2.1+26.4-1.jar",
+      "url": "https://cdn.modrinth.com/data/o5fhgLeQ/versions/dLGp1qKP/cursors_extended-fabric-4.2.1%2B26.4-1.jar",
+      "sha512": "d18b16b156fc1a34ceecb7e602ef10ec92238d391459c7ebd49641596070d79dca1f65c4db7f676c25d53044b17a43c7dee410afeded4c0f364a5716824fb02b",
+      "size": 709456
+    },
+    {
+      "name": "decocraft-4.0.6-26.4-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/IZJSgKZe/versions/i0AObTQG/decocraft-4.0.6-26.4-fabric.jar",
+      "sha512": "802f26ccc47ba9e5e57d90001bcf61dade9c8d23ee9d1e9f612784d50c1cdcb9f7ff6613705c253dae4cd9bb00d108ccfb06fcb3df26ae8b9c86c0c44b934f34",
+      "size": 17930549
+    },
+    {
+      "name": "decocraft-collection-1.0.4-fabric-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/RfbvJUGd/versions/PKC6iAu6/decocraft-collection-1.0.4-fabric-neoforge.jar",
+      "sha512": "772ef871f0871f8f25c3bbfd4eee75dbcd5c25e56eb90099220d6f4c0587bb4411637f615d68742a485a40bb8f325a99a6a88df875420b9c68139452ebdf2d20",
+      "size": 47111494
+    },
+    {
+      "name": "Essential_1-5-3_fabric_26-4.jar",
+      "url": "https://cdn.modrinth.com/data/k2ZPuTBm/versions/HgFTAFtj/Essential_1-5-3_fabric_26-4.jar",
+      "sha512": "baf659667089e28535f87dc1efa1ee12d785d2ef3af797930296510d9ebeb0873f9398076e97b3325c96c15d2dbfd0b36f9d9817cea38f042a7b8738298dd1e0",
+      "size": 53131134
+    },
+    {
+      "name": "fabric-api-0.170.1+26.4.1.jar",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/PBs6hru1/fabric-api-0.170.1%2B26.4.1.jar",
+      "sha512": "376b56e67cd1fba6d07580b5fe905e7a8ae9b624aa19ea5014cee05e077c72153f50a03b6c23dc8f3f28069c86418260149201a787eb21a7aed4c07852d0f5f4",
+      "size": 1846734
+    },
+    {
+      "name": "fancy-door-anim-1.4.3.jar",
+      "url": "https://cdn.modrinth.com/data/gQIpdGQl/versions/btO8FN9g/fancy-door-anim-1.4.3.jar",
+      "sha512": "3568c7bcbad0aa7cd5bee170126196894ff8d91e5fd816e489b2344d6d6061aa9b86669ec14380596d75024c632944389bd0d866b9ccd67375822b4b342a45e8",
+      "size": 185979
+    },
+    {
+      "name": "Female-Gender-Mod-5.1.1+mc26.4-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/bcOsQHnC/versions/oaEcS7Po/Female-Gender-Mod-5.1.1%2Bmc26.4-fabric.jar",
+      "sha512": "f7fe439bf4488463b94f24c94ab110c3bbfabb072493abbdffcebad9e72b0f86c17edfc4c649341549e965895c425ebe647e947a5a76be4692b448d64b25c65f",
+      "size": 1240339
+    },
+    {
+      "name": "firstperson-fabric-2.8.0-mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/H5XMjpHi/versions/o2xi624I/firstperson-fabric-2.8.0-mc26.4.jar",
+      "sha512": "dc3cec5515d4e462de5827fd002ffc0fa969976adfec5c2b50ee87b957e996c077d30ab9303bad96962029e52afc6e4b941eed5148b79647e5e4646dbf4b20c8",
+      "size": 1526703
+    },
+    {
+      "name": "iris-fabric-1.12.5+mc26.4.1.jar",
+      "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/nBF8yX1c/iris-fabric-1.12.5%2Bmc26.4.1.jar",
+      "sha512": "3b5e22f800751527dc4aec523b63cee8f227de561f191b639a82fc82439a53e3a6bfc3be9388c811511076c61744489e3c9d273c5c954f4ee3c70c81d5c0e0a2",
+      "size": 3358877
+    },
+    {
+      "name": "ItemPhysic_FABRIC_v1.8.18_mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/aT8BzaOj/versions/anzxo23k/ItemPhysic_FABRIC_v1.8.18_mc26.4.jar",
+      "sha512": "2812cc3b81872d0a8b1a005804d9c2a8c0271b5ff358b4dd1f402e0be30d31af21624e6bc8048356b9d43dc9587466ee4124c26241040dc48794d21d708eaf60",
+      "size": 62193
+    },
+    {
+      "name": "modmenu-22.0.0-rc.3.jar",
+      "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/YGfRZrvk/modmenu-22.0.0-rc.3.jar",
+      "sha512": "98e752119c77a9bc2ff455edfff0c011ca7de94f3fc3121fb9cd397addb920d5d5196b64cd2d37f9ee87df4fa59a515b80ae58b7aa1a97e63554ce49b36e9db3",
+      "size": 897775
+    },
+    {
+      "name": "notenoughanimations-fabric-1.12.8-mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/MPCX6s5C/versions/I7yBq24r/notenoughanimations-fabric-1.12.8-mc26.4.jar",
+      "sha512": "d264a7bbf0083f2f2d4dbc9c44fd36682797574eb63bae874d326ca9d515ddc8d53ce7a050b3a26f71552908d14316a14e80b2e293d25234f147c236e308d19c",
+      "size": 1869542
+    },
+    {
+      "name": "offgrid-fabric-2.0.0+26.4.jar",
+      "url": "https://cdn.modrinth.com/data/vvgTqF0n/versions/a9kKgRp9/offgrid-fabric-2.0.0%2B26.4.jar",
+      "sha512": "22bed8efb96ed39d98e34a529ffa268ade3a7f1da9955e38a761d0f6ecc54b1aec68c2f332deb0ff9a1a960feb7d76b0b7df6f64cf7f2b29148f6ac45d755da1",
+      "size": 914137
+    },
+    {
+      "name": "placeholder-api-3.3.0+26.4.jar",
+      "url": "https://cdn.modrinth.com/data/eXts2L7r/versions/JQNA7QrS/placeholder-api-3.3.0%2B26.4.jar",
+      "sha512": "092b762b504baa51fa16a570571614574a496f689a6b7843b8081a41f558218d33b2ac9b0b46a8d281caa7040643b1d1899c796e6cb058055c50db00cfb83400",
+      "size": 256414
+    },
+    {
+      "name": "PresenceFootsteps-1.15.0+26.4.jar",
+      "url": "https://cdn.modrinth.com/data/rcTfTZr3/versions/aJZyhTdm/PresenceFootsteps-1.15.0%2B26.4.jar",
+      "sha512": "0598b4414c49ae6046faec03b9ba1cc8f5519cf596a910d824359580c73c1298e2f4d54e0a8136524d5346c08ec197381a8194e9cb4df557ed694d41776e057c",
+      "size": 5774723
+    },
+    {
+      "name": "skinlayers3d-fabric-1.12.0-mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/zV5r3pPn/versions/FkP6Rsat/skinlayers3d-fabric-1.12.0-mc26.4.jar",
+      "sha512": "808a7ae614e520031173907ba07765061f780d340feee845aa32f27bcec6b91f176a2ccfba26a5286f19bb602d7b58c720bd827e4bf53a57262efe7b948ce538",
+      "size": 1897375
+    },
+    {
+      "name": "sodium-fabric-0.9.4+mc26.4.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/Q5eO2uNw/sodium-fabric-0.9.4%2Bmc26.4.jar",
+      "sha512": "e4dea8840af5397584f0b665b6acc551ce0170e41f47428b11f18755269203c7ab3133d89e171ea28af14dfdad279e328252246e7d1d137315e258df6cb3f391",
+      "size": 2228088
+    },
+    {
+      "name": "sound-physics-remastered-fabric-1.5.5+26.4.1.jar",
+      "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/7Btn3DqG/sound-physics-remastered-fabric-1.5.5%2B26.4.1.jar",
+      "sha512": "8493aa319578cfa49b093c28ead2ca7e60fbc40eb58e158d5614c7f5a977ced4cdebb7915de26856fcc9dd7105e129a6b81b97e3a28c1a53ae666a589127e592",
+      "size": 207097
+    },
+    {
+      "name": "sparsestructures-fabric-26.4.1-3.1.6.jar",
+      "url": "https://cdn.modrinth.com/data/qwvI41y9/versions/OC2qcEOw/sparsestructures-fabric-26.4.1-3.1.6.jar",
+      "sha512": "b9a3c9f06029af7588dcf12e5b03cb52abbd2dcd05ae8112e65060721cd5f6594e3290eb6c44316320812056b6de479af3c1f18a7d47a3330c46f80ead70f91d",
+      "size": 121097
+    },
+    {
+      "name": "Structory_26.4_v1.3.18+26.4.jar",
+      "url": "https://cdn.modrinth.com/data/aKCwCJlY/versions/K8fQA6YD/Structory_26.4_v1.3.18%2B26.4.jar",
+      "sha512": "104acbabb31bf72432349425e78d3db6fe75137b14f79055f41dc089fbb4ae12de66a3e6aef725bea1e23b9da56d1c19fc89d50a95b6eaf381600c4c65f06773",
+      "size": 1261904
+    },
+    {
+      "name": "worldedit-mod-7.4.7-beta-01.jar",
+      "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/Fgorsc3u/worldedit-mod-7.4.7-beta-01.jar",
+      "sha512": "f7c8faf714137169540b0df4e81c8fa4b2220e8836de57649e4b50e6d308534b809f79225bacbf98685d1ca15997d0309d2a82c8c11cc064a7e0e2968a61bd3e",
+      "size": 5188911
+    },
+    {
+      "name": "WorldEditCUI-26.4+01.jar",
+      "url": "https://cdn.modrinth.com/data/NSLJJooQ/versions/MzT4GtSc/WorldEditCUI-26.4%2B01.jar",
+      "sha512": "f0adf4943f0ae391f5d1b6cde1e6a53fc9c9cabfe29959a7d22f97bf216c505d9677ac1292c2a92bfa5f71bb0c67fb2ebb0620778c612c1b1b7944a526adfc7d",
+      "size": 828103
+    },
+    {
+      "name": "yet_another_config_lib_v3-3.9.12+26.4-fabric.jar",
+      "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/f3Fh91cl/yet_another_config_lib_v3-3.9.12%2B26.4-fabric.jar",
+      "sha512": "f2e93bae197fcdc392d6a1f85e72b1d99f95292931cd453c1194e177330f74423f38e19b8440c9dfcf344402517612c7ba462542ddbfe29cb3026a7e1b423675",
+      "size": 1127546
+    }
+  ]
+}

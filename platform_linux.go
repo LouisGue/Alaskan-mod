@@ -55,6 +55,8 @@ func replaceFile(from, to string) error {
 	return nil
 }
 
+func configureSubprocess(_ *exec.Cmd) {}
+
 func openBrowser(address string) error {
 	cmd := exec.Command("xdg-open", address)
 	if err := cmd.Start(); err != nil {
