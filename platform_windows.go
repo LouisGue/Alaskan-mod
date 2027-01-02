@@ -16,6 +16,8 @@ var windowsKernel = syscall.NewLazyDLL("kernel32.dll")
 var lockFile = windowsKernel.NewProc("LockFileEx")
 var moveFile = windowsKernel.NewProc("MoveFileExW")
 
+func closeWindowDuringPlay() bool { return false }
+
 func acquireLock(path string) (func(), error) {
 	if info, err := os.Lstat(path); err == nil && !info.Mode().IsRegular() {
 		return nil, errors.New("Le verrou d'instance n'est pas un fichier normal")

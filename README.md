@@ -4,13 +4,15 @@ Application de bureau Alaskan pour **Linux et Windows x86-64**. Elle prépare un
 
 ## Installation
 
-Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.2/alaskan-launcher-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.2/alaskan-launcher-windows-x86_64.zip).
+Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.3/alaskan-launcher-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.3/alaskan-launcher-windows-x86_64.zip).
 
 1. Extrais l’archive et lance `./alaskan-launcher` sous Linux ou `AlaskanLauncher.exe` sous Windows.
 2. La première fois, clique sur **Gérer le compte Microsoft**. Alaskan télécharge et vérifie la version portable officielle de Prism. Termine son assistant de première ouverture si celui-ci s’affiche. Dans Prism, ouvre le menu **Comptes**, ajoute ton compte Microsoft et termine la connexion. Ferme ensuite Prism pour revenir à Alaskan.
 3. Clique sur **Jouer**. Alaskan installe les mods du pack et vérifie la dernière release stable sur GitHub. Prism prépare Minecraft et Java au premier démarrage, puis lance l’instance Alaskan.
 
 L’accès à Internet est nécessaire pour l’installation et la vérification des mises à jour. Sous Linux, la fenêtre Alaskan utilise les bibliothèques système EGL, Wayland et X11, et l’extraction de Prism requiert `tar`.
+
+Sous Hyprland, après la préparation du pack, Alaskan ferme sa fenêtre avant de lancer Prism. La fenêtre revient quand Prism se ferme. Cela évite de laisser la fenêtre Alaskan active sur un bureau qui ne l’affiche plus.
 
 Les données sont dans `~/.local/share/AlaskanLauncher` sous Linux (ou `$XDG_DATA_HOME/AlaskanLauncher`) et `%LOCALAPPDATA%\AlaskanLauncher` sous Windows. Le chemin de jeu relatif est `prism-12.0.0/UserData/instances/alaskan/minecraft`. Lors de la mise à jour depuis la bêta 1, le dossier `prism` d’Alaskan est déplacé vers `prism-12.0.0/UserData` pour conserver les mondes, comptes et réglages. Pour les anciennes bêtas natives, le dossier `game` est repris si le nouveau dossier de jeu n’existe pas. Ferme Prism portable et Minecraft avant la mise à jour. Une autre installation de Prism conserve ses propres instances et comptes.
 

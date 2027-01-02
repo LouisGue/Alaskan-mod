@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"gioui.org/app"
+	"gioui.org/io/system"
 	"gioui.org/layout"
 	"gioui.org/op"
 	"gioui.org/op/paint"
@@ -26,6 +27,7 @@ var (
 type desktopState struct {
 	message string
 	busy    bool
+	handoff bool
 }
 
 type desktop struct {
@@ -35,24 +37,41 @@ type desktop struct {
 	mu            sync.Mutex
 	state         desktopState
 	play, account widget.Clickable
+	session       *playSession
+}
+
+type playSession struct {
+	windowClosed chan struct{}
+	done         chan error
 }
 
 func runDesktop(launcher launcher) {
 	go func() {
-		window := new(app.Window)
-		window.Option(app.Title("Alaskan Launcher"), app.Size(unit.Dp(570), unit.Dp(515)),
-			app.MinSize(unit.Dp(450), unit.Dp(450)))
-		d := &desktop{window: window, app: launcher, theme: material.NewTheme()}
-		d.state.message = "Première visite ? Ajoute ton compte avec « Gérer le compte Microsoft »."
-		d.theme.Palette.Fg = paper
-		d.theme.Palette.Bg = background
-		d.theme.Palette.ContrastBg = sage
-		d.theme.Palette.ContrastFg = background
-		if err := d.run(); err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
+		message := "Première visite ? Ajoute ton compte avec « Gérer le compte Microsoft »."
+		for {
+			window := new(app.Window)
+			window.Option(app.Title("Alaskan Launcher"), app.Size(unit.Dp(570), unit.Dp(515)),
+				app.MinSize(unit.Dp(450), unit.Dp(450)))
+			d := &desktop{window: window, app: launcher, theme: material.NewTheme()}
+			d.state.message = message
+			d.theme.Palette.Fg = paper
+			d.theme.Palette.Bg = background
+			d.theme.Palette.ContrastBg = sage
+			d.theme.Palette.ContrastFg = background
+			reopen, err := d.run()
+			if reopen {
+				message = "Session Prism terminée."
+				if err != nil {
+					message = err.Error()
+				}
+				continue
+			}
+			if err != nil {
+				fmt.Fprintln(os.Stderr, err)
+				os.Exit(1)
+			}
+			os.Exit(0)
 		}
-		os.Exit(0)
 	}()
 	app.Main()
 }
@@ -85,32 +104,79 @@ func (d *desktop) work(ctx context.Context, operation func(context.Context) erro
 	}()
 }
 
-func (d *desktop) run() error {
+func (d *desktop) playWithWindowHandoff(ctx context.Context) {
+	session := &playSession{windowClosed: make(chan struct{}), done: make(chan error, 1)}
+	d.session = session
+	d.change(func(s *desktopState) { s.busy = true })
+	go func() {
+		ctx, cancel := context.WithTimeout(ctx, 30*time.Minute)
+		defer cancel()
+		handedOff := false
+		err := d.app.runPrism(ctx, true, d.message, func(ctx context.Context) error {
+			d.change(func(s *desktopState) { s.handoff = true })
+			select {
+			case <-session.windowClosed:
+				handedOff = true
+				return nil
+			case <-ctx.Done():
+				return ctx.Err()
+			}
+		})
+		session.done <- err
+		if handedOff {
+			return
+		}
+		d.change(func(s *desktopState) {
+			if !s.handoff {
+				s.busy = false
+				if err != nil {
+					s.message = err.Error()
+				}
+			}
+		})
+	}()
+}
+
+func (d *desktop) run() (bool, error) {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 	var ops op.Ops
 	var scroll layout.List
 	scroll.Axis = layout.Vertical
+	closingForPlay := false
 	for {
 		switch event := d.window.Event().(type) {
 		case app.DestroyEvent:
-			return event.Err
+			if closingForPlay && event.Err == nil {
+				close(d.session.windowClosed)
+				return true, <-d.session.done
+			}
+			return false, event.Err
 		case app.FrameEvent:
 			gtx := app.NewContext(&ops, event)
 			d.mu.Lock()
 			state := d.state
 			d.mu.Unlock()
 
+			if state.handoff && !closingForPlay {
+				closingForPlay = true
+				d.window.Perform(system.ActionClose)
+				continue
+			}
 			if !state.busy {
 				switch {
 				case d.play.Clicked(gtx):
 					d.message("Préparation du pack Alaskan…")
-					d.work(ctx, func(ctx context.Context) error {
-						return d.app.runPrism(ctx, true, d.message)
-					}, "Session Prism terminée.")
+					if closeWindowDuringPlay() {
+						d.playWithWindowHandoff(ctx)
+					} else {
+						d.work(ctx, func(ctx context.Context) error {
+							return d.app.runPrism(ctx, true, d.message, nil)
+						}, "Session Prism terminée.")
+					}
 				case d.account.Clicked(gtx):
 					d.work(ctx, func(ctx context.Context) error {
-						return d.app.runPrism(ctx, false, d.message)
+						return d.app.runPrism(ctx, false, d.message, nil)
 					}, "Prism est fermé. Si tu as ajouté ton compte, clique sur Jouer.")
 				}
 			}

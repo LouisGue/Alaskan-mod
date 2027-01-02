@@ -84,7 +84,7 @@ func (l launcher) install(ctx context.Context, progress func(string)) error {
 	return setupPack(ctx, game, github{}, progress)
 }
 
-func (l launcher) runPrism(ctx context.Context, play bool, progress func(string)) error {
+func (l launcher) runPrism(ctx context.Context, play bool, progress func(string), beforeLaunch func(context.Context) error) error {
 	unlock, err := l.workspace()
 	if err != nil {
 		return err
@@ -121,6 +121,11 @@ func (l launcher) runPrism(ctx context.Context, play bool, progress func(string)
 		progress("Prism prépare Minecraft. Une fenêtre peut s’ouvrir pour la connexion ou les téléchargements.")
 	} else {
 		progress("Dans Prism, ajoute ton compte Microsoft, puis ferme Prism pour revenir jouer ici.")
+	}
+	if beforeLaunch != nil {
+		if err := beforeLaunch(ctx); err != nil {
+			return err
+		}
 	}
 	// Keep the workspace locked until Prism finishes, even during account setup.
 	if err := cmd.Run(); err != nil {

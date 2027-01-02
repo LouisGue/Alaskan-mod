@@ -9,6 +9,11 @@ import (
 	"syscall"
 )
 
+func closeWindowDuringPlay() bool {
+	return (os.Getenv("WAYLAND_DISPLAY") != "" || os.Getenv("WAYLAND_SOCKET") != "") &&
+		strings.Contains(":"+strings.ToLower(os.Getenv("XDG_CURRENT_DESKTOP"))+":", ":hyprland:")
+}
+
 func acquireLock(path string) (func(), error) {
 	file, err := os.OpenFile(path, os.O_CREATE|os.O_RDWR|syscall.O_NOFOLLOW, 0600)
 	if err != nil {
