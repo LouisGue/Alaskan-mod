@@ -24,10 +24,6 @@ type instance struct {
 	Game      string
 }
 
-func packInstance(root string) instance {
-	return instance{ID: "alaskan", Minecraft: minecraftVersion, Loader: fabricVersion, Game: filepath.Join(root, "game")}
-}
-
 type packMod struct {
 	Name string `json:"name"`
 	blob

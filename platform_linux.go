@@ -3,7 +3,6 @@ package main
 import (
 	"errors"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -27,12 +26,19 @@ func ensureGameClosed(game string) error {
 	if err != nil {
 		return err
 	}
+	prismState := prismStateForGame(game)
 	for _, process := range processes {
 		if _, err := strconv.Atoi(process.Name()); err != nil {
 			continue
 		}
 		pid := filepath.Join("/proc", process.Name())
 		cwd, err := os.Readlink(filepath.Join(pid, "cwd"))
+		if err == nil && prismState != "" && cwd == prismState {
+			exe, err := os.Readlink(filepath.Join(pid, "exe"))
+			if err == nil && strings.HasPrefix(exe, filepath.Join(filepath.Dir(prismState), "prism-"+prismVersion)+"/") {
+				return errors.New("Prism est encore ouvert. Ferme sa fenêtre avant de continuer")
+			}
+		}
 		if err != nil || cwd != game && !strings.HasPrefix(cwd, game+string(filepath.Separator)) {
 			continue
 		}
@@ -52,16 +58,5 @@ func replaceFile(from, to string) error {
 		defer dir.Close()
 		_ = dir.Sync()
 	}
-	return nil
-}
-
-func configureSubprocess(_ *exec.Cmd) {}
-
-func openBrowser(address string) error {
-	cmd := exec.Command("xdg-open", address)
-	if err := cmd.Start(); err != nil {
-		return err
-	}
-	go func() { _ = cmd.Wait() }()
 	return nil
 }

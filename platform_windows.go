@@ -37,16 +37,28 @@ func acquireLock(path string) (func(), error) {
 func ensureGameClosed(game string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 	defer cancel()
+	state := prismStateForGame(game)
+	runtime := filepath.Join(filepath.Dir(game), "runtime") + `\`
+	prism := ""
+	if state != "" {
+		prism = filepath.Join(filepath.Dir(state), "prism-"+prismVersion) + `\`
+		runtime = state + `\`
+	}
 	cmd := exec.CommandContext(ctx, "powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-		`$ErrorActionPreference='Stop'; Get-CimInstance Win32_Process -Filter "Name='java.exe'" | Where-Object { $_.ExecutablePath -and $_.ExecutablePath.StartsWith($env:ALASKAN_RUNTIME_PREFIX, [StringComparison]::OrdinalIgnoreCase) -and $_.CommandLine -match 'AlaskanBootstrap$' } | ForEach-Object { $_.ProcessId }`)
-	cmd.Env = append(os.Environ(), "ALASKAN_RUNTIME_PREFIX="+filepath.Join(filepath.Dir(game), "runtime")+`\`)
-	configureSubprocess(cmd)
+		`$ErrorActionPreference='Stop'; $p=$env:ALASKAN_PRISM; $r=$env:ALASKAN_RUNTIME; $cmp=[StringComparison]::OrdinalIgnoreCase
+Get-CimInstance Win32_Process -Filter "Name='java.exe' OR Name='javaw.exe' OR Name='prismlauncher.exe'" | Where-Object {
+    ($_.ExecutablePath -and $_.ExecutablePath.StartsWith($r, $cmp)) -or
+    ($p -and $_.ExecutablePath -and $_.ExecutablePath.StartsWith($p, $cmp)) -or
+    ($p -and $_.CommandLine -and $_.CommandLine.IndexOf($p, $cmp) -ge 0)
+} | ForEach-Object { $_.ProcessId }`)
+	cmd.Env = append(os.Environ(), "ALASKAN_RUNTIME="+runtime, "ALASKAN_PRISM="+prism)
+	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000}
 	out, err := cmd.Output()
 	if err != nil {
 		return errors.New("Impossible de vérifier si Minecraft tourne. La mise à jour a été annulée")
 	}
 	if len(bytes.TrimSpace(out)) != 0 {
-		return errors.New("Minecraft est encore ouvert. Ferme le jeu avant la mise à jour")
+		return errors.New("Prism ou Minecraft est encore ouvert. Ferme-le avant de continuer")
 	}
 	return nil
 }
@@ -64,25 +76,6 @@ func replaceFile(from, to string) error {
 	result, _, err := moveFile.Call(uintptr(unsafe.Pointer(source)), uintptr(unsafe.Pointer(dest)), replaceAndFlush)
 	if result == 0 {
 		return err
-	}
-	return nil
-}
-
-func configureSubprocess(cmd *exec.Cmd) {
-	const createNoWindow = 0x08000000
-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: createNoWindow}
-}
-
-func openBrowser(address string) error {
-	shell := syscall.NewLazyDLL("shell32.dll").NewProc("ShellExecuteW")
-	operation, _ := syscall.UTF16PtrFromString("open")
-	target, err := syscall.UTF16PtrFromString(address)
-	if err != nil {
-		return err
-	}
-	result, _, _ := shell.Call(0, uintptr(unsafe.Pointer(operation)), uintptr(unsafe.Pointer(target)), 0, 0, 1)
-	if result <= 32 {
-		return errors.New("Impossible d'ouvrir le navigateur")
 	}
 	return nil
 }

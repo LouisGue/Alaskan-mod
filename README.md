@@ -1,31 +1,30 @@
 # Alaskan Launcher
 
-Application de bureau autonome pour **Linux et Windows x86-64**. Elle n’utilise ni PrismLauncher ni une interface web. Le pack installe Minecraft Java 26.4.1, Fabric Loader 0.20.1, Java 25 et les **29 mods tiers de l’instance Alaskan** aux versions exactes, plus la dernière release stable du mod Alaskan sur GitHub.
+Application de bureau Alaskan pour **Linux et Windows x86-64**. Elle prépare uniquement l’instance Alaskan : Minecraft Java 26.4.1, Fabric Loader 0.20.1 et 30 mods. Prism Launcher portable gère le compte Microsoft, Java et le lancement du jeu.
 
-## Préversion native
+## Installation
 
-Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v2.0.0-beta.2/alaskan-launcher-native-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v2.0.0-beta.2/alaskan-launcher-native-windows-x86_64.zip).
+Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.1/alaskan-launcher-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v3.0.0-beta.1/alaskan-launcher-windows-x86_64.zip).
 
-1. Extrais l’archive. Lance `./alaskan-launcher` sous Linux ou `AlaskanLauncher.exe` sous Windows.
-2. **Installer les mods** prépare le dossier Alaskan sans toucher à tes anciennes instances. Les fichiers tiers sont téléchargés depuis Modrinth et vérifiés avec les empreintes exactes du pack ; ils ne sont pas redistribués dans l’archive.
-3. **Connecter Minecraft** nécessite un Client ID Microsoft propre à Alaskan, approuvé par Minecraft Services. Dès que Microsoft renvoie le code, la fenêtre l’affiche et ouvre la page officielle dans ton navigateur. Si la page ne s’ouvre pas, utilise le bouton pour la rouvrir ou ouvre le lien affiché.
-4. **Mettre à jour et jouer** prépare Java, Minecraft et Fabric au premier démarrage, vérifie le mod sur GitHub, puis lance directement Minecraft.
+1. Extrais l’archive et lance `./alaskan-launcher` sous Linux ou `AlaskanLauncher.exe` sous Windows.
+2. La première fois, clique sur **Gérer le compte Microsoft**. Alaskan télécharge et vérifie la version portable officielle de Prism. Termine son assistant de première ouverture si celui-ci s’affiche. Dans Prism, ouvre le menu **Comptes**, ajoute ton compte Microsoft et termine la connexion. Ferme ensuite Prism pour revenir à Alaskan.
+3. Clique sur **Jouer**. Alaskan installe les mods du pack et vérifie la dernière release stable sur GitHub. Prism prépare Minecraft et Java au premier démarrage, puis lance l’instance Alaskan.
 
-Prévois environ 1 Gio pour l’installation initiale, hors mondes. Sous Linux, la fenêtre utilise les bibliothèques système EGL, Wayland et X11 ; les noms des paquets dépendent de la distribution.
+L’accès à Internet est nécessaire pour l’installation et la vérification des mises à jour. Sous Linux, la fenêtre Alaskan utilise les bibliothèques système EGL, Wayland et X11, et l’extraction de Prism requiert `tar`.
 
-**La connexion publique du launcher n’est pas encore validée.** Cette préversion ne contient aucun identifiant Microsoft approuvé. Si tu en disposes déjà, tu peux saisir cet identifiant public dans la fenêtre. Un mot de passe, un secret d’application et un jeton Microsoft ne doivent jamais être fournis au launcher. La session obtenue après connexion est gardée en mémoire et transmise au jeu sans apparaître dans ses arguments de processus.
+Les données sont dans `~/.local/share/AlaskanLauncher` sous Linux (ou `$XDG_DATA_HOME/AlaskanLauncher`) et `%LOCALAPPDATA%\AlaskanLauncher` sous Windows. Le chemin de jeu relatif est `prism/instances/alaskan/minecraft`. Si tu as utilisé l’ancienne bêta native, son dossier `game` est déplacé ici à la première préparation, si le nouveau dossier de jeu n’existe pas encore. Ferme Minecraft avant cette opération. Une autre installation de Prism conserve ses propres instances et comptes.
 
-Le dossier de jeu est `~/.local/share/AlaskanLauncher/game` sous Linux (ou `$XDG_DATA_HOME/AlaskanLauncher/game`) et `%LOCALAPPDATA%\AlaskanLauncher\game` sous Windows. Les anciens JAR Alaskan sont conservés dans le dossier `alaskan-mod-backups`. L’installation utilise un nouveau dossier et ne copie pas les mondes, comptes, options ou shaders de Prism.
+Les anciens JAR Alaskan sont conservés dans `prism/instances/alaskan/alaskan-mod-backups`. Les 29 mods tiers sont téléchargés depuis Modrinth aux versions inscrites dans `pack/mods.json` et vérifiés par SHA-512.
 
-## Mainteneurs
+## Maintenance
 
-- Microsoft : enregistrer une application publique pour les comptes Microsoft personnels, activer les flux clients publics et soumettre son **Application (client) ID** au [formulaire officiel AppID Review de Minecraft](https://aka.ms/mce-reviewappid). Ne pas créer de secret d’application. Le flux de connexion est documenté par [Microsoft](https://learn.microsoft.com/entra/identity-platform/v2-oauth2-device-code).
-- Publier les nouvelles versions du mod comme releases stables `vX.Y.Z` avec exactement un asset `alaskan-mod-<version>.jar`. Les releases du launcher restent séparées pour que `/releases/latest` désigne la dernière version du mod.
-- `pack/mods.json` associe les fichiers exacts de l’instance à leur URL officielle et à leur empreinte SHA-512. Les mods tiers restent épinglés jusqu’à une nouvelle distribution du launcher.
+- Alaskan télécharge les binaires officiels [Prism Launcher 12.0.0](https://github.com/PrismLauncher/PrismLauncher/releases/tag/12.0.0) à la première utilisation. La taille et le SHA-256 sont épinglés dans `prism.go`. La [CLI de Prism](https://prismlauncher.org/wiki/getting-started/command-line-interface/) isole les données avec `--dir` et lance l’instance `alaskan` avec `--launch`. Alaskan ne lit pas les comptes de Prism.
+- Publie chaque mise à jour du mod comme release stable `vX.Y.Z` avec exactement un asset `alaskan-mod-<version>.jar`. Les préversions du launcher sont séparées pour que `/releases/latest` désigne la dernière version stable du mod.
+- `-data-dir` permet d’utiliser un dossier de données distinct. Sous Linux, `-action pack` installe le pack sans ouvrir la fenêtre.
 
 ## Compiler
 
-Go 1.24 ou plus récent. La compilation Linux nécessite les bibliothèques de développement X11, Wayland, EGL, Vulkan et xkbcommon utilisées par [Gio](https://gioui.org/doc/install/linux). Le fichier Java compilé peut être régénéré avec un JDK installé via `go generate ./...`.
+Go 1.24 ou plus récent. La compilation Linux nécessite les bibliothèques de développement X11, Wayland, EGL, Vulkan et xkbcommon utilisées par [Gio](https://gioui.org/doc/install/linux).
 
 ```bash
 go test ./...
@@ -34,5 +33,3 @@ go build -trimpath -o alaskan-launcher .
 CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath \
   -ldflags '-H=windowsgui' -o AlaskanLauncher.exe .
 ```
-
-Le Client ID autorisé peut être fourni au lancement avec `-client-id` ou intégré au build avec `-ldflags "-X main.msaClientID=ID_PUBLIC"`. `-data-dir` permet d’utiliser un dossier distinct et `-memory` règle la mémoire du jeu en Gio. Sous Linux, `-action pack` effectue uniquement l’installation des mods dans le terminal.
