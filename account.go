@@ -40,8 +40,9 @@ type deviceCode struct {
 
 // OAuth device flow: https://learn.microsoft.com/entra/identity-platform/v2-oauth2-device-code
 func signIn(ctx context.Context, clientID string, showCode func(deviceCode)) (gameAccount, error) {
+	clientID = strings.TrimSpace(clientID)
 	if !publicClientID.MatchString(clientID) {
-		return gameAccount{}, errors.New("Connexion Minecraft non configurée : l’identifiant Microsoft autorisé pour Alaskan est nécessaire")
+		return gameAccount{}, errors.New("Saisis le Client ID public de l’application Alaskan avant de connecter ton compte.")
 	}
 	var code deviceCode
 	status, err := authRequest(ctx, http.MethodPost, microsoftOAuth+"devicecode", "application/x-www-form-urlencoded", "",

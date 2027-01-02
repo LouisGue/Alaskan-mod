@@ -73,6 +73,16 @@ func (d *desktop) message(text string) {
 	d.change(func(s *desktopState) { s.message = text })
 }
 
+func (d *desktop) showMicrosoftCode(code deviceCode, open func(string) error) {
+	d.change(func(s *desktopState) {
+		s.code = code
+		s.message = "Entre ce code sur la page officielle Microsoft."
+	})
+	if err := open(code.VerificationURI); err != nil {
+		d.message("Impossible d’ouvrir le navigateur. Ouvre manuellement le lien ci-dessous et saisis le code.")
+	}
+}
+
 func (d *desktop) work(ctx context.Context, operation func(context.Context) error, success string) {
 	d.change(func(s *desktopState) { s.busy = true })
 	go func() {
@@ -114,10 +124,7 @@ func (d *desktop) run() error {
 					d.message("Demande de connexion à Microsoft…")
 					d.work(ctx, func(ctx context.Context) error {
 						account, err := signIn(ctx, id, func(code deviceCode) {
-							d.change(func(s *desktopState) {
-								s.code = code
-								s.message = "Entre ce code sur la page officielle Microsoft."
-							})
+							d.showMicrosoftCode(code, openBrowser)
 						})
 						if err == nil {
 							d.change(func(s *desktopState) { s.account = account })
@@ -155,14 +162,14 @@ func (d *desktop) draw(gtx layout.Context, state desktopState, scroll *layout.Li
 	if state.code.UserCode != "" {
 		rows = append(rows, material.H4(th, state.code.UserCode).Layout,
 			material.Body2(th, state.code.VerificationURI).Layout,
-			material.Button(th, &d.microsoft, "Ouvrir Microsoft").Layout)
+			material.Button(th, &d.microsoft, "Rouvrir la page Microsoft").Layout)
 	}
 	if state.account.Name != "" {
 		rows = append(rows, material.Body1(th, "Compte : "+state.account.Name).Layout)
 	}
-	if d.app.clientID == "" && state.account.Name == "" && state.code.UserCode == "" {
-		rows = append(rows, material.Body2(th, "Identifiant public Microsoft autorisé pour Alaskan").Layout,
-			material.Editor(th, &d.clientID, "Client ID de l’application").Layout)
+	if !publicClientID.MatchString(d.app.clientID) && state.account.Name == "" && state.code.UserCode == "" {
+		rows = append(rows, material.Body2(th, "Cette bêta nécessite le Client ID de l’application Alaskan approuvé par Minecraft Services.").Layout,
+			material.Editor(th, &d.clientID, "Client ID public de l’application Alaskan").Layout)
 	}
 	actions := []struct {
 		button  *widget.Clickable

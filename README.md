@@ -4,11 +4,11 @@ Application de bureau autonome pour **Linux et Windows x86-64**. Elle n’utilis
 
 ## Préversion native
 
-Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v2.0.0-beta.1/alaskan-launcher-native-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v2.0.0-beta.1/alaskan-launcher-native-windows-x86_64.zip).
+Téléchargements : [Linux](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v2.0.0-beta.2/alaskan-launcher-native-linux-x86_64.tar.gz) · [Windows](https://github.com/LouisGue/Alaskan-mod/releases/download/launcher-v2.0.0-beta.2/alaskan-launcher-native-windows-x86_64.zip).
 
 1. Extrais l’archive. Lance `./alaskan-launcher` sous Linux ou `AlaskanLauncher.exe` sous Windows.
 2. **Installer les mods** prépare le dossier Alaskan sans toucher à tes anciennes instances. Les fichiers tiers sont téléchargés depuis Modrinth et vérifiés avec les empreintes exactes du pack ; ils ne sont pas redistribués dans l’archive.
-3. **Connecter Minecraft** nécessite un Client ID Microsoft propre à Alaskan, approuvé par Minecraft Services. La fenêtre affiche le code de connexion. Tu saisis ce code sur la page officielle Microsoft.
+3. **Connecter Minecraft** nécessite un Client ID Microsoft propre à Alaskan, approuvé par Minecraft Services. Dès que Microsoft renvoie le code, la fenêtre l’affiche et ouvre la page officielle dans ton navigateur. Si la page ne s’ouvre pas, utilise le bouton pour la rouvrir ou ouvre le lien affiché.
 4. **Mettre à jour et jouer** prépare Java, Minecraft et Fabric au premier démarrage, vérifie le mod sur GitHub, puis lance directement Minecraft.
 
 Prévois environ 1 Gio pour l’installation initiale, hors mondes. Sous Linux, la fenêtre utilise les bibliothèques système EGL, Wayland et X11 ; les noms des paquets dépendent de la distribution.
